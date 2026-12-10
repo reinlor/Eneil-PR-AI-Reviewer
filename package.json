@@ -4,13 +4,16 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "turbo run lint"
+    "lint": "turbo run lint",
+    "check-types": "turbo run check-types",
+    "test": "turbo run test",
+    "clean": "turbo run clean"
   },
   "keywords": [],
   "author": "Rehneil Lor",
   "license": "ISC",
   "devDependencies": {
-    "turbo": "latest"
+    "turbo": "2.11.14"
   },
   "devEngines": {
     "packageManager": {
