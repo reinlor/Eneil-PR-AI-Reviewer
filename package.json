@@ -1,5 +1,5 @@
 {
-  "name": "Eneil PR AI Reviewer",
+  "name": "eneil-pr-ai-reviewer",
   "private": true,
   "scripts": {
     "build": "turbo run build",
