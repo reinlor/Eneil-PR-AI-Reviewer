@@ -1,12 +1,12 @@
 import { BrowserRouter, Routes, Route } from "react-router";
-import Navbar from "@/components/layout/Navbar";
+import Review from "@/pages/Review"
 
 function App() {
 
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Navbar />} />
+        <Route path="/" element={<Review />} />
       </Routes>
     </BrowserRouter>
   )
