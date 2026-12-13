@@ -191,6 +191,8 @@ importers:
 
   apps/cli: {}
 
+  apps/server: {}
+
 packages:
 
   '@turbo/darwin-64@2.11.14':
