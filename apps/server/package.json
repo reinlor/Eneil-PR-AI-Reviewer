@@ -1,7 +1,7 @@
 {
     "name": "@repo/server",
     "version": "0.1.0",
-    "private": true,
+    "private": "true",
     "scripts": {
         "dev": "uv run server"
     }
