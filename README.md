@@ -2,30 +2,27 @@
 
 > **Status:** 🚧 Under Active Development
 
-An AI-powered code review assistant designed to analyze pull requests, flag potential bugs or security issues, and deliver actionable feedback—starting as a local CLI tool and evolving into a full-stack web service.
+An AI-powered code review assistant designed to analyze GitHub pull requests, flag potential bugs or security issues, and deliver actionable inline feedback—starting as a full-stack web service and expanding with a local CLI tool for pre-push reviews.
 
 ---
 
 ## 🛠 Tech Stack
 
-* **Core & AI Logic:** Python
-* **Backend API:** FastAPI
-* **Frontend Dashboard:** React.js
+* **Monorepo & Tooling:** Turborepo, uv
+* **Backend & AI Engine:** Python, FastAPI
+* **Frontend Dashboard:** React.js, TypeScript, Vite
+* **CLI Tool (Planned):** Python
 
 ---
 
 ## 🗺 Development Roadmap
 
-- [ ] **Phase 1: MVP CLI**
-  - Parse local Git diffs and pull request metadata
-  - Integrate LLM prompts for automated code review feedback
-  - Output structured terminal reports
-- [ ] **Phase 2: Backend Server (FastAPI)**
-  - Expose REST endpoints for PR analysis and review history
-  - Add webhook support for automated PR triggers (e.g., GitHub)
-  - Implement authentication and rate limiting
-- [ ] **Phase 3: Web Dashboard (React.js)**
-  - Build a UI to browse repositories, PRs, and inline AI review comments
-  - Add customizable review rules, severity filters, and prompt settings
-
----
+- [ ] **Phase 1: Core Web Service & GitHub Integration (MVP)**
+  - Set up Turborepo monorepo (`apps/server` and `apps/web`)
+  - Handle GitHub webhooks for automated PR triggers and diff parsing
+  - Integrate LLM prompts to post structured inline PR review comments
+  - Build a React dashboard to connect repositories, view review history, and configure custom review rules
+- [ ] **Phase 2: Local Pre-Push CLI**
+  - Build a Python CLI (`apps/cli`) for reviewing local staged/unstaged `git diff` changes before pushing
+  - Connect the CLI to the FastAPI review engine for fast terminal feedback
+  - Add CI/CD pipeline support for automated headless checks
