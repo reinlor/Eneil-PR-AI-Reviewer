@@ -14,7 +14,7 @@ import {
     Search,
     Sparkles,
 } from 'lucide-react'
-import Navbar from '@/components/layout/Navbar'
+import MainLayout from '@/components/layout/MainLayout'
 import Button from '@/components/ui/Button'
 import {
     MOCK_REVIEW,
@@ -245,11 +245,10 @@ function Review() {
     }, [])
 
     return (
-        <>
-            <Navbar />
+        <MainLayout>
             <main
                 id="review"
-                className="min-h-screen bg-slate-50 text-slate-900 sm:ml-60"
+                className="min-h-screen bg-slate-50 text-slate-900"
             >
                 <div className="mx-auto max-w-7xl px-4 pb-12 pt-20 sm:px-6 sm:pt-8 lg:px-8">
                     <header className="flex flex-col gap-5 border-b border-slate-200 pb-6 sm:flex-row sm:items-start sm:justify-between">
@@ -662,7 +661,7 @@ function Review() {
                     </footer>
                 </div>
             </main>
-        </>
+        </MainLayout>
     )
 }
 

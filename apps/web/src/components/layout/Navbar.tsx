@@ -1,8 +1,15 @@
 import { useState } from 'react'
 import { GitPullRequest, Menu, PanelLeftClose, X } from 'lucide-react'
 
-export default function Navbar() {
-    const [isCollapsed, setIsCollapsed] = useState(false)
+type NavbarProps = {
+    isCollapsed: boolean
+    onCollapsedChange: (isCollapsed: boolean) => void
+}
+
+export default function Navbar({
+    isCollapsed,
+    onCollapsedChange,
+}: NavbarProps) {
     const [isMobileOpen, setIsMobileOpen] = useState(false)
 
     return (
@@ -49,7 +56,7 @@ export default function Navbar() {
                         {isCollapsed ? (
                             <button
                                 type="button"
-                                onClick={() => setIsCollapsed(false)}
+                                onClick={() => onCollapsedChange(false)}
                                 aria-controls="primary-navigation"
                                 aria-expanded={false}
                                 aria-label="Expand sidebar"
@@ -76,7 +83,7 @@ export default function Navbar() {
                     {!isCollapsed && (
                         <button
                             type="button"
-                            onClick={() => setIsCollapsed(true)}
+                            onClick={() => onCollapsedChange(true)}
                             aria-controls="primary-navigation"
                             aria-expanded
                             aria-label="Minimize sidebar"
