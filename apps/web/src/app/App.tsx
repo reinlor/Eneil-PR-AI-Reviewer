@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router";
-import Navbar from "../components/layout/Navbar";
+import Navbar from "@/components/layout/Navbar";
 
 function App() {
 
