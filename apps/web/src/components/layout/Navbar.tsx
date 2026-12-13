@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { GitPullRequest, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
+import { GitPullRequest, Menu, PanelLeftClose, X } from 'lucide-react'
 
 export default function Navbar() {
     const [isCollapsed, setIsCollapsed] = useState(false)
@@ -43,19 +43,49 @@ export default function Navbar() {
                         className="flex min-w-0 flex-1 items-center gap-3"
                         aria-label="Eneil App"
                     >
-                        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white sm:hidden">
                             <GitPullRequest aria-hidden="true" className="size-5" />
                         </span>
+                        {isCollapsed ? (
+                            <button
+                                type="button"
+                                onClick={() => setIsCollapsed(false)}
+                                aria-controls="primary-navigation"
+                                aria-expanded={false}
+                                aria-label="Expand sidebar"
+                                title="Expand sidebar"
+                                className="hidden size-10 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white transition-colors hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 sm:flex"
+                            >
+                                <GitPullRequest aria-hidden="true" className="size-5" />
+                            </button>
+                        ) : (
+                            <span className="hidden size-10 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white sm:flex">
+                                <GitPullRequest aria-hidden="true" className="size-5" />
+                            </span>
+                        )}
                         <span
                             className={`overflow-hidden whitespace-nowrap text-sm font-semibold text-slate-950 transition-all duration-300 ${
                                 isCollapsed
-                                    ? 'sm:w-0 sm:opacity-0'
+                                    ? 'w-auto opacity-100 sm:w-0 sm:opacity-0'
                                     : 'w-auto opacity-100'
                             }`}
                         >
                             Eneil App
                         </span>
                     </div>
+                    {!isCollapsed && (
+                        <button
+                            type="button"
+                            onClick={() => setIsCollapsed(true)}
+                            aria-controls="primary-navigation"
+                            aria-expanded
+                            aria-label="Minimize sidebar"
+                            title="Minimize sidebar"
+                            className="hidden size-10 shrink-0 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 sm:flex"
+                        >
+                            <PanelLeftClose aria-hidden="true" className="size-5" />
+                        </button>
+                    )}
                     <button
                         type="button"
                         onClick={() => setIsMobileOpen(false)}
@@ -93,31 +123,6 @@ export default function Navbar() {
                         </li>
                     </ul>
                 </nav>
-
-                <footer className="hidden border-t border-slate-200 p-3 sm:block">
-                    <button
-                        type="button"
-                        onClick={() => setIsCollapsed((current) => !current)}
-                        aria-controls="primary-navigation"
-                        aria-expanded={!isCollapsed}
-                        aria-label={isCollapsed ? 'Expand sidebar' : 'Minimize sidebar'}
-                        title={isCollapsed ? 'Expand sidebar' : 'Minimize sidebar'}
-                        className="flex h-11 w-full cursor-pointer items-center gap-3 rounded-lg px-3 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2"
-                    >
-                        {isCollapsed ? (
-                            <PanelLeftOpen aria-hidden="true" className="size-5 shrink-0" />
-                        ) : (
-                            <PanelLeftClose aria-hidden="true" className="size-5 shrink-0" />
-                        )}
-                        <span
-                            className={`overflow-hidden whitespace-nowrap text-sm font-medium transition-all duration-300 ${
-                                isCollapsed ? 'w-0 opacity-0' : 'w-auto opacity-100'
-                            }`}
-                        >
-                            Minimize
-                        </span>
-                    </button>
-                </footer>
             </aside>
         </>
     )
