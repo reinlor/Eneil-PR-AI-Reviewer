@@ -1,11 +1,14 @@
-import Navbar from "../components/layout/Navbar"
+import { BrowserRouter, Routes, Route } from "react-router";
+import Navbar from "../components/layout/Navbar";
 
 function App() {
 
   return (
-    <>
-      <Navbar/>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navbar />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
