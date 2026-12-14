@@ -191,6 +191,7 @@ importers:
 
   apps/cli: {}
 
+<<<<<<< HEAD
   apps/web:
     dependencies:
       '@tailwindcss/vite':
@@ -245,6 +246,9 @@ importers:
       vite:
         specifier: ^8.4.0
         version: 8.4.2(@types/node@26.6.12)(jiti@2.7.0)
+=======
+  apps/server: {}
+>>>>>>> 302958e1ad12d1e8b15af8b4e1019c9c2ddd6567
 
 packages:
 
