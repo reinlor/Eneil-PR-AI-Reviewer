@@ -1,5 +1,5 @@
-import type { ReviewFinding, FindingSeverity } from "../types"
-import { AlertTriangle, Info, FileCode2 } from "lucide-react"
+import { AlertTriangle, FileCode2, Info } from 'lucide-react'
+import type { FindingSeverity, ReviewComment } from '../types'
 
 const severityLabels: Record<FindingSeverity, string> = {
     critical: 'Critical',
@@ -17,7 +17,7 @@ export default function FindingCard({
     finding,
     onSelectFile,
 }: {
-    finding: ReviewFinding
+    finding: ReviewComment
     onSelectFile: (path: string) => void
 }) {
     const SeverityIcon =
@@ -37,31 +37,23 @@ export default function FindingCard({
                     {severityLabels[finding.severity]}
                 </span>
                 <span className="text-xs font-medium text-slate-500">
-                    Line {finding.line}
+                    Line {finding.line_number}
                 </span>
             </div>
             <h3 className="mt-3 text-sm font-semibold leading-6 text-slate-950">
                 {finding.title}
             </h3>
-            <p className="mt-1.5 text-sm leading-6 text-slate-600">
-                {finding.description}
+            <p className="mt-1.5 whitespace-pre-line text-sm leading-6 text-slate-600">
+                {finding.comment}
             </p>
-            <div className="mt-4 rounded-lg bg-slate-50 p-3">
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    Suggested fix
-                </p>
-                <p className="mt-1 text-sm leading-5 text-slate-700">
-                    {finding.suggestion}
-                </p>
-            </div>
             <button
                 type="button"
-                onClick={() => onSelectFile(finding.filePath)}
+                onClick={() => onSelectFile(finding.file_path)}
                 className="mt-3 inline-flex min-h-10 max-w-full items-center gap-2 rounded-md text-left text-xs font-medium text-indigo-700 hover:text-indigo-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
             >
                 <FileCode2 aria-hidden="true" className="size-4 shrink-0" />
-                <span className="truncate">{finding.filePath}</span>
-                <span className="shrink-0">:{finding.line}</span>
+                <span className="truncate">{finding.file_path}</span>
+                <span className="shrink-0">:{finding.line_number}</span>
             </button>
         </article>
     )
