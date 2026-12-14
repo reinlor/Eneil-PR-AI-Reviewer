@@ -24,6 +24,10 @@ class Settings(BaseSettings):
     # --- Github ---
     GITHUB_TOKEN: SecretStr
 
+    # --- Gemini ---
+    GEMINI_API_KEY: SecretStr
+    GEMINI_MODEL: str = "gemini-4-hydrogen"
+    
     @property
     def is_production(self) -> bool:
         return self.ENVIRONMENT == "production"
