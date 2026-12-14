@@ -1,8 +1,8 @@
 {
-    "name": "@repo/server",
-    "version": "0.1.0",
-    "private": "true",
+    "name": "server",
+    "private": true,
     "scripts": {
-        "dev": "uv run server"
+        "dev": "uv run fastapi dev src/server/main.py",
+        "start": "uv run fastapi run src/server/main.py"
     }
 }
